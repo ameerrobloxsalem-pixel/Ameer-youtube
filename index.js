@@ -105,6 +105,7 @@ client.once(Events.ClientReady, async readyClient => {
 });
 
 client.on(Events.GuildMemberAdd, async member => {
+  if (member.guild.id !== process.env.GUILD_ID) return;
   const channel = await getTextChannel(member.guild, process.env.WELCOME_CHANNEL_ID);
   if (!channel) return;
 
@@ -127,6 +128,7 @@ client.on(Events.GuildMemberAdd, async member => {
 });
 
 client.on(Events.GuildMemberRemove, async member => {
+  if (member.guild.id !== process.env.GUILD_ID) return;
   const channel = await getTextChannel(member.guild, process.env.GOODBYE_CHANNEL_ID);
   if (!channel) return;
 
@@ -142,6 +144,7 @@ client.on(Events.GuildMemberRemove, async member => {
 
 client.on(Events.InteractionCreate, async interaction => {
   if (!interaction.isChatInputCommand()) return;
+  if (!interaction.guild || interaction.guild.id !== process.env.GUILD_ID) return;
 
   try {
     const commandName = interaction.commandName;
