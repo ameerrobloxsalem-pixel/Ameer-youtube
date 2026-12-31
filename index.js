@@ -48,7 +48,7 @@ client.on("interactionCreate", async interaction => {
       .setDescription(`**IP:** \`${process.env.MC_ADDRESS || "Add MC_ADDRESS in .env"}\``)] });
   }
   if (name === "rules") {
-    const rules = process.env.SERVER_RULES || "1. Respect all players.\\n2. No cheating or exploiting.\\n3. Follow staff instructions.";
+    const rules = process.env.SERVER_RULES || "1. Respect all players.\n2. No cheating or exploiting.\n3. Follow staff instructions.";
     return interaction.reply({ embeds: [new EmbedBuilder().setColor(0xf1c40f).setTitle("AmeeroSMP Rules").setDescription(rules)] });
   }
   if (name === "announce") {
