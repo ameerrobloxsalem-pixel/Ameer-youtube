@@ -1,24 +1,43 @@
-# بوت AmeeroSMP على Discord
+# بوت Ameer_youtube — AmeeroSMP
 
-## التجهيز
-1. فك ضغط الملف.
-2. انسخ `.env.example` وسمّ النسخة `.env`.
-3. املأ TOKEN وCLIENT_ID وGUILD_ID. لا تشارك TOKEN مع أحد.
-4. املأ اختياريًا WELCOME_CHANNEL_ID وAPPLICATION_CHANNEL_ID وMC_ADDRESS.
-5. افتح CMD داخل المجلد وشغّل:
-   ```bash
-   npm install
-   npm start
-   ```
+بوت Discord باستخدام JavaScript وdiscord.js v14.
 
-## الأوامر
-- `/ping` فحص البوت.
-- `/ip` عنوان سيرفر ماينكرافت.
-- `/rules` القوانين.
-- `/announce` إعلان (يتطلب Manage Server).
-- `/founder-request` طلب Founder.
-- `/admin-request` طلب Admin.
+## المميزات
+- ترحيب تلقائي عند دخول عضو جديد.
+- رسالة مغادرة عند خروج عضو.
+- أوامر: `/ping`, `/ip`, `/rules`, `/ranks`, `/server`.
+- إعلان عبر `/announce` للمستخدمين الذين لديهم صلاحية Manage Server.
+- استقبال طلبات Founder وAdmin عبر `/founder-request` و`/admin-request`.
 
-## الترحيب
-من Discord Developer Portal > Bot فعّل Server Members Intent.
-امنح البوت View Channels وSend Messages وEmbed Links في قنوات الترحيب والطلبات.
+## متغيرات الاستضافة المطلوبة
+
+أضف هذه القيم في Railway > مشروعك > Variables:
+
+| Variable | المطلوب | الوصف |
+|---|---|---|
+| `TOKEN` | نعم | Bot Token من Discord Developer Portal |
+| `CLIENT_ID` | نعم | Application ID |
+| `GUILD_ID` | نعم | Server ID لسيرفر Discord |
+| `WELCOME_CHANNEL_ID` | اختياري | معرّف قناة الترحيب |
+| `GOODBYE_CHANNEL_ID` | اختياري | معرّف قناة المغادرة |
+| `APPLICATION_CHANNEL_ID` | اختياري | معرّف قناة طلبات الرتب |
+| `MC_ADDRESS` | اختياري | عنوان سيرفر Minecraft |
+| `SERVER_RULES` | اختياري | قوانين السيرفر، ويمكن فصلها بأسطر جديدة |
+
+## تشغيل Railway
+- اربط مستودع GitHub هذا بمشروع Railway.
+- Build Command: اتركه فارغاً أو استخدم `npm install`.
+- Start Command: `npm start`.
+- يحتاج البوت Node.js 20 أو أحدث؛ Railway يقرأ `package.json` ويثبت المكتبات تلقائياً.
+
+## إعداد Discord
+1. من Discord Developer Portal > Bot، فعّل **Server Members Intent** ضمن Privileged Gateway Intents.
+2. ادعُ البوت إلى السيرفر باستخدام OAuth2 scopes: `bot` و`applications.commands`.
+3. امنحه View Channels وSend Messages وEmbed Links في قنوات الترحيب والمغادرة والطلبات.
+4. تأكد أن البوت يستطيع مشاهدة القنوات التي وضعت معرّفاتها في المتغيرات.
+
+## ملاحظات الأمان
+- لا ترفع ملف `.env` أو Bot Token إلى GitHub.
+- أضف الأسرار في Railway Variables فقط.
+- إذا انكشف التوكن، أعد ضبطه من Discord Developer Portal فوراً.
+- لا يمكن إرسال الترحيب أو المغادرة حتى تضبط معرّف القناة المناسب.
